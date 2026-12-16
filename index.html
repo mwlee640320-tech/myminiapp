@@ -42,7 +42,7 @@
     <img class="icon" src="./app_icon_512.png" alt="상진 미니앱">
     <h1>상진 미니앱</h1>
     <p id="msg">5개 미니앱 통합 런처<br>크롬 우측 상단 <b>⋮ → 앱 설치</b>를 누르면<br>앱서랍에 웨딩 아이콘으로 설치됩니다.</p>
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbws9frZ8AXjYiBVfGTN9gbMr5xnn0-CbomvwKqzNNvSUJgPjKZIM5wd_Us7_7EX9kc4pA/exec?app=04">지금 바로 열기</a>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbws9frZ8AXjYiBVfGTN9gbMr5xnn0-CbomvwKqzNNvSUJgPjKZIM5wd_Us7_7EX9kc4pA/exec?app=00">지금 바로 열기</a>
     <div class="tip">설치 후 앱서랍에서 실행하면 자동으로 바로 열립니다.</div>
   </div>
   <script>
@@ -52,7 +52,7 @@
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandalone) {
       document.getElementById('msg').textContent = '앱을 불러오는 중입니다...';
-      setTimeout(function() { window.location.replace("https://script.google.com/macros/s/AKfycbws9frZ8AXjYiBVfGTN9gbMr5xnn0-CbomvwKqzNNvSUJgPjKZIM5wd_Us7_7EX9kc4pA/exec?app=04"); }, 120);
+      setTimeout(function() { window.location.replace("https://script.google.com/macros/s/AKfycbws9frZ8AXjYiBVfGTN9gbMr5xnn0-CbomvwKqzNNvSUJgPjKZIM5wd_Us7_7EX9kc4pA/exec?app=00"); }, 120);
     }
   </script>
 </body>
