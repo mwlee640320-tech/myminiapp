@@ -1,0 +1,17 @@
+{
+  "name": "셈상부부 보드",
+  "short_name": "셈상부부",
+  "start_url": "./couple.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./app_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
