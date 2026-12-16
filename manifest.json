@@ -1,6 +1,6 @@
 {
-  "name": "상진 미니앱",
-  "short_name": "상진미니앱",
+  "name": "셈상미니앱",
+  "short_name": "셈상미니앱",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
