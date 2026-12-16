@@ -4,34 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
-  <title>셈상부부 보드</title>
+  <title>셈상미니앱</title>
   <link rel="manifest" href="./manifest-couple.json">
   <link rel="icon" href="./app_icon_512.png">
   <link rel="apple-touch-icon" href="./app_icon_512.png">
   <style>
+    * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      overflow: hidden; background: #FAF7F2;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: #FAF7F2; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      display: flex; align-items: center; justify-content: center;
     }
-    iframe {
-      border: none; width: 100%; height: 100dvh; display: block;
+    .card {
+      width: 88%; max-width: 360px; background: #fff;
+      border-radius: 22px; padding: 26px 22px; text-align: center;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+      border: 1px solid rgba(15, 23, 42, 0.06);
     }
-    #pwa-help {
-      position: fixed; top: 8px; right: 10px; z-index: 9999;
-      padding: 5px 10px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.72); color: #fff;
-      font-size: 11px; font-weight: 600; text-decoration: none;
-      backdrop-filter: blur(6px);
+    .icon {
+      width: 88px; height: 88px; border-radius: 22px;
+      object-fit: cover; margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
     }
+    h1 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+    p { margin: 0 0 18px; font-size: 13px; color: #475569; line-height: 1.5; }
+    .btn {
+      display: block; width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .tip { margin-top: 12px; font-size: 11.5px; color: #64748b; }
   </style>
 </head>
 <body>
-  <a id="pwa-help" href="https://script.google.com/macros/s/AKfycbytuegnk2S92OwPPm6XakwuSuNNcxezeKhcgXXRadVftqe2CjFvWpUvhlVhTRGzKKLv/exec?app=01" target="_blank" rel="noopener">↗ 새창/로그인</a>
-  <iframe src="https://script.google.com/macros/s/AKfycbytuegnk2S92OwPPm6XakwuSuNNcxezeKhcgXXRadVftqe2CjFvWpUvhlVhTRGzKKLv/exec?app=01" allow="clipboard-write; clipboard-read"></iframe>
+  <div class="card">
+    <img class="icon" src="./app_icon_512.png" alt="셈상미니앱">
+    <h1>셈상미니앱</h1>
+    <p id="msg">부부 공용 가계부 · 후쿠오카 여행<br>크롬 우측 상단 <b>⋮ → 앱 설치</b>를 누르면<br>앱서랍에 웨딩 아이콘으로 설치됩니다.</p>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbytuegnk2S92OwPPm6XakwuSuNNcxezeKhcgXXRadVftqe2CjFvWpUvhlVhTRGzKKLv/exec?app=01">지금 바로 열기</a>
+    <div class="tip">설치 후 앱서랍에서 실행하면 자동으로 바로 열립니다.</div>
+  </div>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      document.getElementById('msg').textContent = '앱을 불러오는 중입니다...';
+      setTimeout(function() { window.location.replace("https://script.google.com/macros/s/AKfycbytuegnk2S92OwPPm6XakwuSuNNcxezeKhcgXXRadVftqe2CjFvWpUvhlVhTRGzKKLv/exec?app=01"); }, 120);
     }
   </script>
 </body>
