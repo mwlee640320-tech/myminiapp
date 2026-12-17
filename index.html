@@ -57,20 +57,25 @@
   <div class="card">
     <img class="icon" src="./app_icon_512.png" alt="상진 미니앱">
     <h1>상진 미니앱</h1>
-    <p id="msg">5개 미니앱 통합 런처<br>아래 <b>알림 켜기</b>를 한 번 눌러 허용해 두시면<br>브리핑·할 일 푸시가 바로 옵니다.</p>
+    <p id="msg">5개 미니앱 통합 런처<br>아래 <b>푸시 알림 켜기</b>를 한 번 눌러 허용하시면<br>브리핑·할 일 푸시가 바로 옵니다.</p>
     <a class="btn" href="https://script.google.com/macros/s/AKfycbws9frZ8AXjYiBVfGTN9gbMr5xnn0-CbomvwKqzNNvSUJgPjKZIM5wd_Us7_7EX9kc4pA/exec?app=00">지금 바로 열기</a>
-    <button class="push-btn" type="button" onclick="window.OneSignalDeferred.push(async function(o){ await o.Notifications.requestPermission(); alert('상진미니앱 푸시 알림이 켜졌습니다!'); });">🔔 푸시 알림 켜기</button>
-    <div class="tip">크롬에서 최초 1회 허용 후, 앱서랍 실행 시 통합 홈으로 바로 열립니다.</div>
+    <button class="push-btn" type="button" id="pushBtn">🔔 푸시 알림 켜기</button>
+    <div class="tip" id="pushStatus">상태 확인 중...</div>
   </div>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(function(){});
-    }
-    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone) {
-      document.getElementById('msg').textContent = '앱을 불러오는 중입니다...';
-      setTimeout(function() { window.location.replace("https://script.google.com/macros/s/AKfycbws9frZ8AXjYiBVfGTN9gbMr5xnn0-CbomvwKqzNNvSUJgPjKZIM5wd_Us7_7EX9kc4pA/exec?app=00"); }, 120);
-    }
+    document.getElementById('pushBtn').addEventListener('click', function () {
+      var st = document.getElementById('pushStatus');
+      st.textContent = '구독 등록 중...';
+      window.OneSignalDeferred.push(async function (o) {
+        try {
+          await o.Notifications.requestPermission();
+          var sub = o.User && o.User.PushSubscription ? o.User.PushSubscription.optedIn : false;
+          st.textContent = sub ? '✅ 구독 완료! 이제 알람이 옵니다.' : '⚠️ 권한 허용 후 다시 한 번 눌러 주세요.';
+        } catch (e) {
+          st.textContent = '오류: ' + (e && e.message ? e.message : e);
+        }
+      });
+    });
   </script>
 </body>
 </html>
